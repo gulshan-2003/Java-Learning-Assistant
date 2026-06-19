@@ -1,0 +1,22 @@
+# Root .gitignore for Java Learning Assistant
+
+# Build directories
+backend/target/
+frontend/dist/
+frontend/dist-ssr/
+frontend/node_modules/
+
+# OS/System files
+.DS_Store
+Thumbs.db
+
+# IDE directories
+.idea/
+.vscode/
+*.iml
+*.sublime-project
+*.sublime-workspace
+
+# Logs and databases
+*.log
+backend/h2db/

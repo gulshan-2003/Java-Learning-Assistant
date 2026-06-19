@@ -1,0 +1,362 @@
+[
+  {
+    "title": "Introduction to Java, JVM, JRE, JDK & Setup",
+    "syllabusType": "JAVA",
+    "level": 1,
+    "sequence": 1,
+    "explanation": "Java is a popular, class-based, object-oriented language. It is platform-independent because code compiles into an intermediate format called bytecode (.class), which runs on any platform with a Java Virtual Machine (JVM). JDK (Java Development Kit) is the full toolset used to write and compile programs. JRE (Java Runtime Environment) provides libraries and the JVM to run applications.",
+    "realWorldExample": "Think of Java code as a book written in Esperanto (Universal language). The JVM is an interpreter fluent in Esperanto and the local dialect (Windows/Mac/Linux), enabling locals to read the book anywhere.",
+    "flowDiagram": "graph TD\n    A[Java Source: Main.java] -->|Compiler: javac| B[Bytecode: Main.class]\n    B --> C[JVM Runtime]\n    C --> D[OS Machine Code]",
+    "codeExample": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Java Environment is Ready!\");\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"Explain the difference between JDK, JRE, and JVM.\", \"answer\": \"JVM executes bytecode. JRE provides the execution environment including libraries. JDK is the SDK containing development tools (like javac) and the JRE.\"},\n  {\"question\": \"Why is Java platform independent?\", \"answer\": \"Java compiles to platform-neutral bytecode rather than machine-specific instructions. Any OS with a JVM installed can interpret and run this bytecode.\"}\n]",
+    "practiceExercises": "[\"Write a program to display your JDK version using System.getProperty('java.version')\"]",
+    "assignments": "[\"Install JDK 21 on your system. Write, compile, and execute a custom program using terminal command lines: javac and java.\"]",
+    "quizzes": [
+      {
+        "questionText": "Which of the following compiles Java source code into bytecode?",
+        "optionA": "JVM",
+        "optionB": "javac",
+        "optionC": "JRE",
+        "optionD": "java",
+        "correctOption": "B",
+        "explanation": "The 'javac' command is the compiler which reads .java files and generates executable bytecode (.class files)."
+      }
+    ]
+  },
+  {
+    "title": "Variables, Data Types, Operators & Casting",
+    "syllabusType": "JAVA",
+    "level": 2,
+    "sequence": 1,
+    "explanation": "Variables are named storage boxes. Java is statically typed, meaning you must declare a variable's data type before using it. Primitive types include int, double, boolean, and char. Type casting is converting a value from one type to another (e.g. widening casting is automatic: int to double; narrowing casting must be explicit: double to int).",
+    "realWorldExample": "A data type is like a container size. You can fit a small glass of water (int) into a large bucket (double) easily, but pouring a bucket (double) into a small glass (int) requires special care (casting) and might cause spillover (data loss).",
+    "flowDiagram": "graph LR\n    A[int value 42] -->|Widening Casting: Auto| B[double value 42.0]\n    C[double value 99.9] -->|Narrowing Casting: manual| D[int value 99 - Truncated]",
+    "codeExample": "public class DataTypes {\n    public static void main(String[] args) {\n        int myInt = 9;\n        double myDouble = myInt; // Automatic casting\n        double value = 9.78;\n        int truncated = (int) value; // Explicit casting\n        System.out.println(\"Double value: \" + myDouble);\n        System.out.println(\"Truncated integer: \" + truncated);\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"What is Widening vs Narrowing Casting?\", \"answer\": \"Widening converts a smaller type to a larger type automatically. Narrowing converts a larger type to a smaller type and must be done manually using casting operators like (int).\"}\n]",
+    "practiceExercises": "[\"Write a program that takes a float temperature and prints it as an integer using casting.\"]",
+    "assignments": "[\"Write a program that prompts input for two float numbers, adds them, and converts the result to an integer, displaying the output.\"]",
+    "quizzes": [
+      {
+        "questionText": "Which data type is used to store fractional numbers in Java?",
+        "optionA": "int",
+        "optionB": "boolean",
+        "optionC": "double",
+        "optionD": "char",
+        "correctOption": "C",
+        "explanation": "The 'double' type is a double-precision floating-point number, which stores numbers with fractional parts."
+      }
+    ]
+  },
+  {
+    "title": "Conditions, Loops & Switch Statements",
+    "syllabusType": "JAVA",
+    "level": 3,
+    "sequence": 1,
+    "explanation": "Control flow structures guide program execution. If-else statements evaluate boolean expressions. Switch expressions select one of many code blocks to execute based on matched case values. Loops (for, while, do-while) repeat code execution as long as specified conditions remain true.",
+    "realWorldExample": "Conditional logic is like deciding what to wear based on the weather. A loop is like washing dishes: you repeat the action of washing a dish for every dirty plate in the sink.",
+    "flowDiagram": "graph TD\n    A[Evaluate Condition] -->|True| B[Run Code Block]\n    B --> A\n    A -->|False| C[Exit Loop]",
+    "codeExample": "public class ControlFlow {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 5; i++) {\n            if (i % 2 == 0) {\n                System.out.println(i + \" is even\");\n            } else {\n                System.out.println(i + \" is odd\");\n            }\n        }\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"What is the difference between while and do-while loops?\", \"answer\": \"A while loop evaluates the condition BEFORE executing the block. A do-while loop executes the block at least once BEFORE evaluating the condition.\"}\n]",
+    "practiceExercises": "[\"Write a program that prints numbers from 1 to 100, but prints 'Spring' for multiples of 3, 'Boot' for multiples of 5, and 'SpringBoot' for multiples of both.\"]",
+    "assignments": "[\"Build a console-based calculator that repeats operation menus using a do-while loop and processes actions using a switch statement.\"]",
+    "quizzes": [
+      {
+        "questionText": "How many times does a do-while loop execute if its condition is initially false?",
+        "optionA": "0",
+        "optionB": "1",
+        "optionC": "Infinite",
+        "optionD": "Throws compiler error",
+        "correctOption": "B",
+        "explanation": "A do-while loop executes the code block first, then evaluates the condition. Therefore, it always runs at least once."
+      }
+    ]
+  },
+  {
+    "title": "Arrays & Strings",
+    "syllabusType": "JAVA",
+    "level": 4,
+    "sequence": 1,
+    "explanation": "Arrays store multiple values of the same type in a single variable, mapped by index keys. Strings are objects representing sequences of characters. In Java, Strings are immutable, meaning they cannot be modified once created. A StringBuilder class is used for mutable string manipulation.",
+    "realWorldExample": "An array is like a cabinet with numbered shelves. A String is like a banner containing static text: to change even a single character, you must replace the entire banner (immutability).",
+    "flowDiagram": "graph LR\n    A[String Pool] -->|\"Java\"| B[String Object 1]\n    C[Concat: \"Java\" + \"Script\"] --> D[New String Object: \"JavaScript\"]",
+    "codeExample": "public class ArraysStrings {\n    public static void main(String[] args) {\n        int[] numbers = {10, 20, 30};\n        System.out.println(\"First Element: \" + numbers[0]);\n        String base = \"Java\";\n        String modified = base.concat(\" Playground\");\n        System.out.println(\"Is base unmodified? \" + base.equals(\"Java\"));\n        System.out.println(\"Modified: \" + modified);\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"Why are Strings immutable in Java?\", \"answer\": \"For security (database details passed as strings), thread-safety, and heap memory optimization (using String Pool to share matching literals).\"}\n]",
+    "practiceExercises": "[\"Write a program to reverse a String using StringBuilder without using its reverse() method.\"]",
+    "assignments": "[\"Create a program to find the second largest element in an integer array without sorting it.\"]",
+    "quizzes": [
+      {
+        "questionText": "Where are String literals stored in Java memory heap?",
+        "optionA": "Metaspace",
+        "optionB": "Stack Memory",
+        "optionC": "String Constant Pool",
+        "optionD": "Garbage Collector Registry",
+        "correctOption": "C",
+        "explanation": "Literal strings are cached in a special memory region called the String Constant Pool to save memory heap allocations."
+      }
+    ]
+  },
+  {
+    "title": "Object-Oriented Programming (OOP)",
+    "syllabusType": "JAVA",
+    "level": 5,
+    "sequence": 1,
+    "explanation": "OOP is a paradigm based on 'objects' which contain data and code. The four pillars are: 1. Encapsulation (hiding internals via private variables and public getters/setters). 2. Inheritance (classes inheriting fields/methods from parent classes). 3. Polymorphism (objects taking multiple forms, via overloading or overriding). 4. Abstraction (hiding implementation details using interface/abstract classes).",
+    "realWorldExample": "An automobile is an object. Encapsulation hides the combustion details under the hood. Abstraction gives you simple pedal controls without needing to understand the engine. Inheritance sharing chassis patterns for cars and SUVs. Polymorphism enables a single starter button to run different engine types.",
+    "flowDiagram": "graph TD\n    A[Abstract class Vehicle] -->|Inherits| B[Car]\n    A -->|Inherits| C[Truck]\n    B -->|Overrides start| D[Car Engine Starts]\n    C -->|Overrides start| E[Truck Engine Rumbles]",
+    "codeExample": "abstract class Vehicle {\n    public abstract void start();\n}\nclass Car extends Vehicle {\n    @Override\n    public void start() {\n        System.out.println(\"Car starts keyless.\");\n    }\n}\npublic class OOPDemo {\n    public static void main(String[] args) {\n        Vehicle myCar = new Car();\n        myCar.start();\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"What is Method Overloading vs Overriding?\", \"answer\": \"Overloading happens in the same class (compile-time polymorphism) with methods of same name but different parameters. Overriding happens in subclass (runtime polymorphism) redefining parent methods with identical signatures.\"}\n]",
+    "practiceExercises": "[\"Create a BankAccount class with encapsulated 'balance', offering safe withdraw and deposit methods with logic checks.\"]",
+    "assignments": "[\"Design an inventory management system hierarchy: Item (Base), Electronics (Subclass), Food (Subclass), implementing polymorphism and encapsulation.\"]",
+    "quizzes": [
+      {
+        "questionText": "Which OOP pillar is demonstrated by declaring fields private and exposing public getters and setters?",
+        "optionA": "Inheritance",
+        "optionB": "Encapsulation",
+        "optionC": "Polymorphism",
+        "optionD": "Abstraction",
+        "correctOption": "B",
+        "explanation": "Encapsulation restricts direct variable access, binding variable fields and access methods into a single class entity."
+      }
+    ]
+  },
+  {
+    "title": "Exception Handling",
+    "syllabusType": "JAVA",
+    "level": 6,
+    "sequence": 1,
+    "explanation": "Exceptions disrupt runtime execution flows. Java uses try, catch, finally blocks. Checked exceptions must be declared in throws or caught at compile-time (e.g. IOException). Unchecked exceptions extend RuntimeException and occur at runtime (e.g. NullPointerException). Finally blocks always execute, typically used for resources cleanup.",
+    "realWorldExample": "Catching exceptions is like wearing a helmet while biking. If you fall (an error occurs), the helmet absorbs the impact (catches exception), allowing you to walk away safely (graceful recovery).",
+    "flowDiagram": "graph TD\n    A[Try Block Code] -->|Throws Exception| B[Catch Block Executed]\n    A -->|No Exception| C[Finally Block Executed]\n    B --> C\n    C --> D[Resume Execution]",
+    "codeExample": "public class Exceptions {\n    public static void main(String[] args) {\n        try {\n            int result = 10 / 0;\n        } catch (ArithmeticException e) {\n            System.out.println(\"Caught error: \" + e.getMessage());\n        } finally {\n            System.out.println(\"Resource cleanup completed.\");\n        }\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"Explain Checked vs Unchecked Exceptions.\", \"answer\": \"Checked exceptions are checked by the compiler (e.g. FileNotFoundException) and must be caught or declared. Unchecked exceptions (RuntimeExceptions like NullPointerException) are not forced to be handled by the compiler.\"}\n]",
+    "practiceExercises": "[\"Write a program that catches custom InsufficientFundsException when withdrawing money beyond a threshold.\"]",
+    "assignments": "[\"Write a utility class that parses text files, wrapping file access in try-with-resources to handle IOExceptions and ensure resource closing.\"]",
+    "quizzes": [
+      {
+        "questionText": "Which block is guaranteed to execute whether an exception is thrown or not?",
+        "optionA": "try",
+        "optionB": "catch",
+        "optionC": "finally",
+        "optionD": "throws",
+        "correctOption": "C",
+        "explanation": "The 'finally' block is executed immediately after try-catch processing finishes, ensuring cleanup commands run under all circumstances."
+      }
+    ]
+  },
+  {
+    "title": "Java Collections Framework",
+    "syllabusType": "JAVA",
+    "level": 7,
+    "sequence": 1,
+    "explanation": "The Collections framework provides data structures for lists, sets, queues, and maps. List (e.g. ArrayList) maintains insertion order and allows duplicates. Set (e.g. HashSet) contains unique items only. Queue represents FIFO structures. Map (e.g. HashMap) stores key-value pairs.",
+    "realWorldExample": "A List is like a shopping list with repeating items. A Set is like a guest list where names are unique. A Map is like a dictionary mapping words (keys) to meanings (values).",
+    "flowDiagram": "graph TD\n    A[Collection Interface] --> B[List Interface: ArrayList]\n    A --> C[Set Interface: HashSet]\n    A --> D[Queue Interface: PriorityQueue]\n    E[Map Interface: HashMap]",
+    "codeExample": "import java.util.*;\npublic class CollectionsDemo {\n    public static void main(String[] args) {\n        List<String> list = new ArrayList<>();\n        list.add(\"Java\"); list.add(\"Spring\");\n        Set<Integer> set = new HashSet<>();\n        set.add(10); set.add(10); // Duplicate ignored\n        Map<String, String> map = new HashMap<>();\n        map.put(\"key\", \"value\");\n        System.out.println(\"List size: \" + list.size());\n        System.out.println(\"Set size: \" + set.size());\n        System.out.println(\"Map entry: \" + map.get(\"key\"));\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"What is the difference between ArrayList and LinkedList?\", \"answer\": \"ArrayList uses dynamic arrays for quick index access (O(1)) but slow inserts in the middle. LinkedList uses double linked nodes, allowing fast inserts/removes (O(1)) but slow search iterations.\"}\n]",
+    "practiceExercises": "[\"Write a program that counts the frequency of each word in a paragraph using HashMap.\"]",
+    "assignments": "[\"Implement a library tracker using HashMap where keys are book ISBNs and values are Book objects containing titles and authors.\"]",
+    "quizzes": [
+      {
+        "questionText": "Which collection type permits duplicate entries and maintains insertion order?",
+        "optionA": "HashSet",
+        "optionB": "ArrayList",
+        "optionC": "TreeSet",
+        "optionD": "HashMap",
+        "correctOption": "B",
+        "explanation": "ArrayList implements the List interface, which preserves elements in their insertion order and permits duplicates."
+      }
+    ]
+  },
+  {
+    "title": "Generics",
+    "syllabusType": "JAVA",
+    "level": 8,
+    "sequence": 1,
+    "explanation": "Generics enable classes, interfaces, and methods to take types as parameters. They enforce compile-time type safety, eliminating runtime ClassCastException errors and removing the need for manual type casting.",
+    "realWorldExample": "Generics are like warning labels on storage boxes (e.g. 'Only store Books'). The compiler prevents you from adding shoes into a book box, avoiding confusion when unpacking.",
+    "flowDiagram": "graph LR\n    A[Generic Box: T] -->|Specify Integer| B[Box of Integers]\n    A -->|Specify String| C[Box of Strings]",
+    "codeExample": "public class Box<T> {\n    private T content;\n    public void set(T content) { this.content = content; }\n    public T get() { return content; }\n    public static void main(String[] args) {\n        Box<String> strBox = new Box<>();\n        strBox.set(\"Generics rock!\");\n        System.out.println(strBox.get());\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"What is Type Erasure in Generics?\", \"answer\": \"Type erasure is the process where the compiler removes generic type parameters during compilation, replacing them with Object or bounds. This ensures backward compatibility with older JVM versions.\"}\n]",
+    "practiceExercises": "[\"Implement a generic method that prints all elements of any array type.\"]",
+    "assignments": "[\"Create a generic KeyValuePair<K, V> class, demonstrating creation of instances with different type configurations.\"]",
+    "quizzes": [
+      {
+        "questionText": "What compile-time check do Generics introduce to Java collections?",
+        "optionA": "Memory limit constraints",
+        "optionB": "Compile-time Type Safety",
+        "optionC": "Database sync protocols",
+        "optionD": "Dynamic loading limits",
+        "correctOption": "B",
+        "explanation": "Generics enforce type checking during compilation, flagging incompatible type additions before the program runs."
+      }
+    ]
+  },
+  {
+    "title": "Multithreading & Concurrency",
+    "syllabusType": "JAVA",
+    "level": 9,
+    "sequence": 1,
+    "explanation": "Multithreading allows concurrent execution of multiple code units. In Java, this is done by extending Thread class or implementing Runnable. Synchronization prevents race conditions by locking shared resource blocks. Advanced concurrency uses ExecutorService to manage thread pools.",
+    "realWorldExample": "A restaurant kitchen is multithreaded. The chef prepares steaks (Thread 1) while a helper chops onions (Thread 2). A shared grill requires synchronization (locking) to ensure tasks don't collide.",
+    "flowDiagram": "graph TD\n    A[New Thread] -->|start| B[Runnable State]\n    B -->|Scheduler| C[Running State]\n    C -->|Blocked/Waiting| B\n    C -->|Finished| D[Dead State]",
+    "codeExample": "class MyRunnable implements Runnable {\n    @Override\n    public void run() {\n        System.out.println(\"Thread running: \" + Thread.currentThread().getName());\n    }\n}\npublic class Multithreading {\n    public static void main(String[] args) {\n        Thread thread = new Thread(new MyRunnable());\n        thread.start();\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"What is a race condition?\", \"answer\": \"A race condition occurs when two or more threads attempt to write to shared resources simultaneously, causing corrupted outputs. This is fixed using synchronization locks.\"}\n]",
+    "practiceExercises": "[\"Create a synchronized counter class and verify its thread safety by updating it from 5 threads concurrently.\"]",
+    "assignments": "[\"Build a producer-consumer simulator using wait() and notify() methods with a shared queue of size 5.\"]",
+    "quizzes": [
+      {
+        "questionText": "Which keyword is used to restrict access to a resource block to only one thread at a time?",
+        "optionA": "static",
+        "optionB": "volatile",
+        "optionC": "synchronized",
+        "optionD": "transient",
+        "correctOption": "C",
+        "explanation": "The 'synchronized' keyword locks a method or block so only the thread holding the monitor lock can execute it."
+      }
+    ]
+  },
+  {
+    "title": "Streams API",
+    "syllabusType": "JAVA",
+    "level": 10,
+    "sequence": 1,
+    "explanation": "Introduced in Java 8, the Streams API facilitates functional operations on collections. It supports pipelines of intermediate operations (map, filter, sorted) and a terminal operation (collect, findFirst, forEach) to compute results.",
+    "realWorldExample": "A factory assembly line is a stream. Boxes enter the conveyor, bad boxes are filtered out, good ones are colored (map), and finally packed into crates (collect).",
+    "flowDiagram": "graph LR\n    A[List: 1,2,3,4] -->|Filter: odd| B[Stream: 1,3]\n    B -->|Map: double| C[Stream: 2,6]\n    C -->|Collect| D[New List: 2,6]",
+    "codeExample": "import java.util.*;\nimport java.util.stream.*;\npublic class StreamsDemo {\n    public static void main(String[] args) {\n        List<Integer> list = List.of(1, 2, 3, 4, 5);\n        List<Integer> oddDoubled = list.stream()\n                .filter(n -> n % 2 != 0)\n                .map(n -> n * 2)\n                .collect(Collectors.toList());\n        System.out.println(oddDoubled); // Output: [2, 6, 10]\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"What is intermediate vs terminal stream operations?\", \"answer\": \"Intermediate operations return a new Stream and are lazily evaluated (e.g. filter). Terminal operations trigger the execution of the pipeline and return a non-stream result (e.g. collect).\"}\n]",
+    "practiceExercises": "[\"Write a program that takes a list of strings, filters out strings starting with 'a', converts the rest to uppercase, and joins them with commas.\"]",
+    "assignments": "[\"Given an Employee database list, use Streams to group employees by department and calculate the average salary for each department.\"]",
+    "quizzes": [
+      {
+        "questionText": "Which stream operation is an example of a terminal operation?",
+        "optionA": "filter",
+        "optionB": "map",
+        "optionC": "collect",
+        "optionD": "sorted",
+        "correctOption": "C",
+        "explanation": "'collect' is a terminal operation that compiles the processed stream elements into a result container like List or Set."
+      }
+    ]
+  },
+  {
+    "title": "Lambda Expressions",
+    "syllabusType": "JAVA",
+    "level": 11,
+    "sequence": 1,
+    "explanation": "Lambda expressions provide clear and concise implementations of single abstract method (SAM) interfaces, known as Functional Interfaces (e.g. Runnable, Comparator). They enable functional programming syntax, treating code blocks as method arguments.",
+    "realWorldExample": "Lambdas are like ordering food via an app. Instead of going to the restaurant, setting up a table, and ordering (writing full anonymous classes), you pass a simple order function request directly.",
+    "flowDiagram": "graph LR\n    A[Anonymous Class Interface] -->|Refactored with Lambda| B[Syntax: arguments -> body]",
+    "codeExample": "import java.util.*;\npublic class LambdaDemo {\n    public static void main(String[] args) {\n        List<String> names = Arrays.asList(\"Spring\", \"Java\", \"Boot\");\n        // Sort alphabetically using a lambda comparator\n        names.sort((s1, s2) -> s1.compareTo(s2));\n        System.out.println(names);\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"What is a functional interface?\", \"answer\": \"A functional interface contains exactly one abstract method. It can declare annotations like @FunctionalInterface to enforce this compiler constraint.\"}\n]",
+    "practiceExercises": "[\"Create a functional interface MathOperation and implement add, subtract, and multiply using lambda expressions.\"]",
+    "assignments": "[\"Refactor a Comparator-based sorting program to use lambda expressions and method references.\"]",
+    "quizzes": [
+      {
+        "questionText": "Which annotation enforces that an interface has exactly one abstract method?",
+        "optionA": "@Override",
+        "optionB": "@FunctionalInterface",
+        "optionC": "@Deprecated",
+        "optionD": "@Component",
+        "correctOption": "B",
+        "explanation": "@FunctionalInterface flags compilation errors if the declared interface has zero or more than one abstract method."
+      }
+    ]
+  },
+  {
+    "title": "File Handling (IO/NIO)",
+    "syllabusType": "JAVA",
+    "level": 12,
+    "sequence": 1,
+    "explanation": "Java File Handling reads and writes file streams. Standard Java IO (Input/Output) uses blocking stream objects. Java NIO (New IO) introduces non-blocking channel buffers and Path utilities, speeding up throughput.",
+    "realWorldExample": "Java IO is like a delivery person carrying boxes one by one (blocking). Java NIO is like loading boxes onto a cargo belt (buffers) and transferring them in batch groups.",
+    "flowDiagram": "graph LR\n    A[Source File] -->|Channel Buffer NIO| B[Destination File]\n    C[Reader IO] -->|Character Stream| D[Java Memory]",
+    "codeExample": "import java.io.*;\nimport java.nio.file.*;\npublic class FileHandling {\n    public static void main(String[] args) throws IOException {\n        Path path = Paths.get(\"test.txt\");\n        Files.writeString(path, \"SpringMentor AI File handling!\");\n        String content = Files.readString(path);\n        System.out.println(content);\n        Files.delete(path); // clean up\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"What is the difference between IO and NIO?\", \"answer\": \"Standard IO is stream-oriented and blocking. NIO is buffer-oriented and non-blocking, supporting channels for faster, concurrent file handling.\"}\n]",
+    "practiceExercises": "[\"Write a program that copies a text file content to another file line-by-line using BufferedReader and BufferedWriter.\"]",
+    "assignments": "[\"Build a file search utility program that lists all files in a folder matching a file extension, displaying their sizes.\"]",
+    "quizzes": [
+      {
+        "questionText": "Which class introduces non-blocking file access and path capabilities in Java?",
+        "optionA": "FileReader",
+        "optionB": "NIO Files",
+        "optionC": "FileOutputStream",
+        "optionD": "RandomAccessFile",
+        "correctOption": "B",
+        "explanation": "Java NIO Files utility provides path configurations and non-blocking operations on files and folders."
+      }
+    ]
+  },
+  {
+    "title": "JDBC (Java Database Connectivity)",
+    "syllabusType": "JAVA",
+    "level": 13,
+    "sequence": 1,
+    "explanation": "JDBC connects Java applications to relational databases. It utilizes DriverManagers to create Connections, build Statement and PreparedStatement parameters, run executeQuery queries, and navigate ResultSet columns.",
+    "realWorldExample": "JDBC is like a transport tunnel connecting your code to a database city. A Connection is the tunnel opening, a PreparedStatement is the delivery truck carrying values safely, and ResultSet is the cargo load returned.",
+    "flowDiagram": "graph LR\n    A[Driver Manager] -->|getConnection| B[Connection]\n    B -->|createStatement| C[PreparedStatement]\n    C -->|executeQuery| D[ResultSet]",
+    "codeExample": "// Conceptual JDBC example code\n// Connection conn = DriverManager.getConnection(url, user, pass);\n// PreparedStatement stmt = conn.prepareStatement(\"SELECT * FROM users WHERE id = ?\");\n// stmt.setLong(1, 100L);\n// ResultSet rs = stmt.executeQuery();\n// while(rs.next()) { System.out.println(rs.getString(\"username\")); }\npublic class JDBCDummy {\n    public static void main(String[] args) {\n        System.out.println(\"JDBC Driver loaded. Statements ready.\");\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"Why should we use PreparedStatement instead of Statement?\", \"answer\": \"PreparedStatement pre-compiles query structures, increasing execution speed and protecting against SQL Injection attacks by automatic parameters escaping.\"}\n]",
+    "practiceExercises": "[\"Write JDBC snippet demonstrating executing an UPDATE transaction statement, applying rollbacks if errors trigger.\"]",
+    "assignments": "[\"Build a complete JDBC database utility that reads database connection properties from a file, fetches user rows, and formats results in tables.\"]",
+    "quizzes": [
+      {
+        "questionText": "What vulnerability does PreparedStatement protect against?",
+        "optionA": "Stack Overflow",
+        "optionB": "SQL Injection",
+        "optionC": "Memory Leaks",
+        "optionD": "Deadlock conditions",
+        "correctOption": "B",
+        "explanation": "PreparedStatement compiles the SQL query structure separately from parameterized variables, ensuring input text is not executed as SQL commands."
+      }
+    ]
+  },
+  {
+    "title": "Design Patterns",
+    "syllabusType": "JAVA",
+    "level": 14,
+    "sequence": 1,
+    "explanation": "Design patterns are reusable solutions to common software design problems. The three main categories are: 1. Creational (e.g. Singleton, Factory). 2. Structural (e.g. Adapter, Proxy). 3. Behavioral (e.g. Observer, Strategy).",
+    "realWorldExample": "A Singleton is like a country's President: there should only be one in office at a time, and they represent the global state.",
+    "flowDiagram": "graph TD\n    A[Design Patterns] --> B[Creational: Singleton/Factory]\n    A --> C[Structural: Adapter/Decorator]\n    A --> D[Behavioral: Strategy/Observer]",
+    "codeExample": "public class Singleton {\n    private static Singleton instance;\n    private Singleton() {}\n    public static synchronized Singleton getInstance() {\n        if (instance == null) {\n            instance = new Singleton();\n        }\n        return instance;\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"Explain the difference between Factory and Builder patterns.\", \"answer\": \"Factory pattern is used to instantiate subclasses based on input configurations. Builder pattern is used to construct complex objects step-by-step, especially when objects have multiple optional parameter fields.\"}\n]",
+    "practiceExercises": "[\"Implement a Strategy design pattern for different payment methods (CreditCard, PayPal) under a checkout process.\"]",
+    "assignments": "[\"Build a log notifications system using Observer design pattern, allowing multiple logger classes to listen for system alert triggers.\"]",
+    "quizzes": [
+      {
+        "questionText": "Which pattern is used to restrict instantiation of a class to one single object?",
+        "optionA": "Factory",
+        "optionB": "Prototype",
+        "optionC": "Singleton",
+        "optionD": "Builder",
+        "correctOption": "C",
+        "explanation": "The Singleton pattern restricts class construction, ensuring only one class instance exists globally."
+      }
+    ]
+  },
+  {
+    "title": "Advanced Java: Reflection, Annotations & Virtual Threads",
+    "syllabusType": "JAVA",
+    "level": 15,
+    "sequence": 1,
+    "explanation": "Advanced Java features expand language capabilities. Reflection inspects or modifies class attributes and methods at runtime. Annotations apply metadata parameters to code classes. Virtual Threads (introduced in Java 21, Project Loom) are lightweight, JVM-managed threads designed to handle massive concurrency with low overhead.",
+    "realWorldExample": "Reflection is like having an X-ray scanner inside your program, allowing you to examine and run code structures dynamically. Virtual threads are like ordering virtual assistants: they are extremely cheap to spin up, and millions can work together without locking system resources.",
+    "flowDiagram": "graph LR\n    A[Traditional OS Threads: Heavy] -->|Mapped 1:1| B[Kernel Resource Limit]\n    C[Virtual Threads: Java 21] -->|JVM Managed| D[Millions of concurrent threads]",
+    "codeExample": "import java.lang.reflect.*;\npublic class AdvancedJava {\n    public static void main(String[] args) throws Exception {\n        // Example Reflection usage\n        Class<?> clazz = String.class;\n        Method[] methods = clazz.getDeclaredMethods();\n        System.out.println(\"String method count: \" + methods.length);\n        \n        // Virtual Thread spawn (Java 21)\n        Thread vThread = Thread.ofVirtual().start(() -> {\n            System.out.println(\"Running inside Virtual Thread: \" + Thread.currentThread().isVirtual());\n        });\n        vThread.join();\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"What are Virtual Threads (Java 21) and how do they differ from OS threads?\", \"answer\": \"Platform threads wrap OS kernel threads, which are resource-heavy. Virtual threads are lightweight, managed entirely by the JVM, and do not block OS kernel threads during I/O operations, allowing millions of concurrent threads.\"}\n]",
+    "practiceExercises": "[\"Write a reflection program that accesses and modifies a private String field in a class from runtime bytecode.\"]",
+    "assignments": "[\"Create a custom annotation @MinLength(value) and build an annotation validator processor that checks class field lengths using Reflection.\"]",
+    "quizzes": [
+      {
+        "questionText": "Which project introduced lightweight Virtual Threads in Java 21?",
+        "optionA": "Project Valhalla",
+        "optionB": "Project Loom",
+        "optionC": "Project Panama",
+        "optionD": "Project Amber",
+        "correctOption": "B",
+        "explanation": "Project Loom is the development program that introduced Virtual Threads, fibers, and structured concurrency features in Java 21."
+      }
+    ]
+  }
+]

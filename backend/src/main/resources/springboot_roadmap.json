@@ -1,0 +1,552 @@
+[
+  {
+    "title": "Spring Framework, IoC, DI & Bean Lifecycle",
+    "syllabusType": "SPRING_BOOT",
+    "level": 1,
+    "sequence": 1,
+    "explanation": "Spring Core handles dependencies. The IoC (Inversion of Control) container manages object lifecycles. Dependency Injection (DI) allows dependencies to be supplied at runtime (via Constructor, Setter, or Field injection) instead of hardcoding object instances. Beans are objects managed by the Spring IoC container, going through a lifecycle: Instantiation -> Populate Properties -> Initializing (BeanPostProcessor) -> Ready -> Destruction.",
+    "realWorldExample": "Instead of constructing your own furniture from scratch (hardcoding dependencies), you hire an interior designer (IoC container). You tell them what parts you need (annotations like @Autowired), and they assemble the room, injecting the furniture automatically.",
+    "flowDiagram": "graph TD\n    A[Instantiate Bean] --> B[Inject Dependencies]\n    B --> C[PostConstruct Init Methods]\n    C --> D[Bean Ready for Use]\n    D --> E[PreDestroy Cleanups]\n    E --> F[Bean Destroyed]",
+    "codeExample": "@Component\npublic class Engine {\n    public void start() { System.out.println(\"Engine vrum vrum...\"); }\n}\n\n@Component\npublic class Car {\n    private final Engine engine;\n    // Constructor injection (recommended)\n    @Autowired\n    public Car(Engine engine) {\n        this.engine = engine;\n    }\n    public void drive() { engine.start(); }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"What is Inversion of Control (IoC)?\", \"answer\": \"IoC is a design principle where the control of object creation and dependency management is transferred from the class itself to an external container (the Spring IoC Container).\"},\n  {\"question\": \"Why is Constructor Injection preferred over Field Injection?\", \"answer\": \"Constructor injection ensures mandatory dependencies are not null, supports immutability (final fields), and facilitates easier unit testing without needing reflection utilities.\"}\n]",
+    "practiceExercises": "[\"Write a custom Bean implementing BeanPostProcessor and log all bean names initialized during startup.\"]",
+    "assignments": "[\"Create a notification app. Implement a MessageService (Email/SMS) injected into a UserNotification component using interfaces, testing it with constructor injection.\"]",
+    "miniProject": "{\"title\": \"Custom Audit Logger Bean\", \"description\": \"Implement a custom bean lifecycle tracker that logs execution speeds and creation dates of services marked with custom @Audit annotations.\"}",
+    "quizzes": [
+      {
+        "questionText": "Which of the following is NOT a standard type of Dependency Injection in Spring?",
+        "optionA": "Field Injection",
+        "optionB": "Constructor Injection",
+        "optionC": "Setter Injection",
+        "optionD": "Interface Injection",
+        "correctOption": "D",
+        "explanation": "Spring supports Constructor, Setter, and Field Injection. Interface Injection is not supported natively by the Spring IoC container."
+      }
+    ]
+  },
+  {
+    "title": "Spring Boot Introduction, Auto-Configuration & Starters",
+    "syllabusType": "SPRING_BOOT",
+    "level": 2,
+    "sequence": 1,
+    "explanation": "Spring Boot simplifies Spring development. Auto-Configuration automatically configures Beans based on jar dependencies detected in the classpath. Starter Dependencies are pre-packaged dependency descriptors (like spring-boot-starter-web) that pull in matching libraries, eliminating version configuration conflicts.",
+    "realWorldExample": "Spring Framework is like buying a computer in loose parts: you must mount the processor, wire fans, and install OS manually. Spring Boot is like buying a pre-assembled laptop: open the lid, press power, and standard systems run out of the box.",
+    "flowDiagram": "graph LR\n    A[Main Class: @SpringBootApplication] -->|Scans Classpath| B[Detects Dependencies]\n    B -->|ConditionalOnClass| C[Auto-Configure Default Beans]\n    C --> D[Ready Starter App]",
+    "codeExample": "@SpringBootApplication\npublic class SpringBootApp {\n    public static void main(String[] args) {\n        SpringApplication.run(SpringBootApp.class, args);\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"How does @SpringBootApplication work under the hood?\", \"answer\": \"It is a meta-annotation that combines: @SpringBootConfiguration (declares configuration), @EnableAutoConfiguration (triggers auto-config), and @ComponentScan (scans packages for beans).\"}\n]",
+    "practiceExercises": "[\"Disable specific auto-configurations (e.g. DataSourceAutoConfiguration) in @SpringBootApplication annotation parameters and observe compilation errors.\"]",
+    "assignments": "[\"Build a custom starter property loader using @ConfigurationProperties and print settings on command line runner execution.\"]",
+    "miniProject": "{\"title\": \"Conditional Config Injector\", \"description\": \"Build a profile-specific bean configuration that injects mock payment gateways when 'dev' profile is active, and real stripe beans when 'prod' profile runs.\"}",
+    "quizzes": [
+      {
+        "questionText": "Which annotation combines @SpringBootConfiguration, @EnableAutoConfiguration, and @ComponentScan?",
+        "optionA": "@RestController",
+        "optionB": "@SpringBootApplication",
+        "optionC": "@Configuration",
+        "optionD": "@EnableDiscoveryClient",
+        "correctOption": "B",
+        "explanation": "@SpringBootApplication is a meta-annotation that triggers auto-configuration, package component scanning, and application level configurations."
+      }
+    ]
+  },
+  {
+    "title": "REST APIs & CRUD Operations",
+    "syllabusType": "SPRING_BOOT",
+    "level": 3,
+    "sequence": 1,
+    "explanation": "REST APIs transfer stateless resource states. Spring Boot uses controllers marked with @RestController. Requests are mapped using @GetMapping, @PostMapping, @PutMapping, @DeleteMapping. Spring automatically maps JSON payloads to Java Request DTOs using Jackson libraries.",
+    "realWorldExample": "REST API is like a restaurant waiter. You (client) make a request (GET, POST) from the menu, the waiter (controller) takes it to the kitchen (service), and returns food (JSON response) back to your table.",
+    "flowDiagram": "graph LR\n    A[Client Request: POST /api/items] -->|Controller: @RequestBody| B[Service Layer]\n    B -->|Database| C[Repository]\n    C -->|Returns Item| B\n    B -->|Controller: 201 Created| D[Client JSON Response]",
+    "codeExample": "@RestController\n@RequestMapping(\"/api/todos\")\npublic class TodoController {\n    private final List<String> todos = new ArrayList<>(List.of(\"Learn Spring\", \"Write APIs\"));\n\n    @GetMapping\n    public List<String> getAll() { return todos; }\n\n    @PostMapping\n    @ResponseStatus(HttpStatus.CREATED)\n    public String create(@RequestBody String todo) {\n        todos.add(todo);\n        return \"Todo Added: \" + todo;\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"What is the difference between @Controller and @RestController?\", \"answer\": \"@RestController is a convenience annotation that combines @Controller and @ResponseBody, meaning all handler methods return domain objects directly in JSON formats instead of rendering HTML templates.\"}\n]",
+    "practiceExercises": "[\"Implement a PUT and DELETE API endpoint mapping for a dynamic Map-based data storage array.\"]",
+    "assignments": "[\"Build a CRUD REST API for managing a Student database model, returning appropriate response status codes (200 OK, 201 Created, 404 Not Found) based on actions.\"]",
+    "miniProject": "{\"title\": \"Task Tracker REST API\", \"description\": \"Design a complete Task Tracker API offering CRUD mappings, tracking task titles, description details, and priorities, backed by an in-memory repository.\"}",
+    "quizzes": [
+      {
+        "questionText": "Which HTTP method is most appropriate for updating an existing resource fully or replacing it?",
+        "optionA": "GET",
+        "optionB": "POST",
+        "optionC": "PUT",
+        "optionD": "DELETE",
+        "correctOption": "C",
+        "explanation": "PUT is designed to update an existing resource or replace it fully. POST is generally used to create a new resource."
+      }
+    ]
+  },
+  {
+    "title": "Spring Data JPA & Repositories",
+    "syllabusType": "SPRING_BOOT",
+    "level": 4,
+    "sequence": 1,
+    "explanation": "Spring Data JPA reduces boilerplate code for the data access layer. It integrates Hibernate and provides standard repositories (JpaRepository). By declaring interfaces extending JpaRepository, you get CRUD operations automatically. It also supports 'Derived Query Methods' where JPA generates SQL queries based on method names.",
+    "realWorldExample": "Instead of writing standard SQL scripts (Select, Insert) and connections manually, you write a method called 'findByEmail' and Spring JPA automatically builds and executes the matching SQL query.",
+    "flowDiagram": "graph LR\n    A[Repository: findByEmail] -->|Generates SQL| B[Hibernate ORM]\n    B -->|Select Query| C[Database Engine]\n    C -->|Returns Row| B\n    B -->|Maps to Entity| D[Java Object]",
+    "codeExample": "@Repository\npublic interface UserRepository extends JpaRepository<User, Long> {\n    Optional<User> findByEmail(String email);\n    List<User> findByUsernameContaining(String prefix);\n}",
+    "interviewQuestions": "[\n  {\"question\": \"How do derived query methods work in Spring Data JPA?\", \"answer\": \"Spring Data JPA parses the method name using conventions like 'findBy', 'Containing', 'Or' to construct query syntax trees, automatically converting them to JPQL/SQL queries on execution.\"}\n]",
+    "practiceExercises": "[\"Write a repository method query that filters products by category and price less than a parameter.\"]",
+    "assignments": "[\"Create a database schema containing User and Profile JPA entities, mapping them using repository query calls to fetch joined profiles.\"]",
+    "miniProject": "{\"title\": \"E-Commerce Catalog DB\", \"description\": \"Build a product database catalog supporting queries for price ranges, inventory count thresholds, and pagination for catalog items.\"}",
+    "quizzes": [
+      {
+        "questionText": "Which of the following interfaces does JpaRepository extend directly or indirectly?",
+        "optionA": "ListCrudRepository",
+        "optionB": "PagingAndSortingRepository",
+        "optionC": "QueryByExampleExecutor",
+        "optionD": "All of the above",
+        "correctOption": "D",
+        "explanation": "JpaRepository extends ListCrudRepository, PagingAndSortingRepository, and QueryByExampleExecutor, providing full CRUD, paging, sorting, and querying capabilities."
+      }
+    ]
+  },
+  {
+    "title": "Hibernate, ORM, Lazy/Eager & N+1 Problem",
+    "syllabusType": "SPRING_BOOT",
+    "level": 5,
+    "sequence": 1,
+    "explanation": "Hibernate is the default ORM engine in Spring. It maps Java classes to database tables. Relationships are declared using annotations: @OneToOne, @OneToMany, @ManyToOne, @ManyToMany. Lazy Loading loads associations only when accessed. Eager Loading loads them immediately. The N+1 Query Problem occurs when accessing lazy collections in a loop: JPA queries parent once (+1), then queries child relations N times. Fixed using 'JOIN FETCH'.",
+    "realWorldExample": "If you buy a toolbox (Entity), Lazy loading is leaving the drill bits (Child Association) in the shop until you actually need to drill a hole. Eager loading is buying everything at once. The N+1 problem is driving back to the shop separately for each drill bit instead of buying them in a single batch (Join Fetch).",
+    "flowDiagram": "graph TD\n    A[N+1 Problem: Loop queries parent] -->|Queries Child in Loop| B[N SQL statements fired]\n    C[Join Fetch Fix: Join query] -->|Queries joined entities| D[Single SQL statement fired]",
+    "codeExample": "@Entity\npublic class Parent {\n    @Id @GeneratedValue private Long id;\n    \n    // Lazy loading (recommended)\n    @OneToMany(mappedBy = \"parent\", fetch = FetchType.LAZY)\n    private List<Child> children;\n}\n\n// Fixing N+1 in repository\n// @Query(\"SELECT p FROM Parent p JOIN FETCH p.children\")\n// List<Parent> findAllWithChildren();",
+    "interviewQuestions": "[\n  {\"question\": \"What is the N+1 Query Problem and how do you resolve it?\", \"answer\": \"The N+1 problem occurs when fetching a parent object triggers N additional queries to load its lazy children. It is resolved using JOIN FETCH in JPQL or using EntityGraphs to load entities in a single query.\"}\n]",
+    "practiceExercises": "[\"Run query sessions and count generated SQL statements when calling child lists on lazy configurations compared to JPQL join fetch methods.\"]",
+    "assignments": "[\"Set up a Parent-Child entity relationship schema, write test assertions that simulate lazy list triggers, and fix N+1 using JpaRepository @Query.\"]",
+    "miniProject": "{\"title\": \"Order Management Database Optimizer\", \"description\": \"Build an E-Commerce Order entity system containing order items relationships. Write unit test cases illustrating N+1 issues, and implement performance optimizations.\"}",
+    "quizzes": [
+      {
+        "questionText": "What is the best way to resolve the N+1 Query Problem in Spring Data JPA?",
+        "optionA": "Changing fetch type to FetchType.EAGER",
+        "optionB": "Using JOIN FETCH in a JPQL query or custom EntityGraph",
+        "optionC": "Increasing database connection pool size",
+        "optionD": "Using manual SQL updates",
+        "correctOption": "B",
+        "explanation": "JOIN FETCH forces Hibernate to fetch the parent and its associated child entities in a single query, eliminating the additional N queries."
+      }
+    ]
+  },
+  {
+    "title": "Validation & Request Binding",
+    "syllabusType": "SPRING_BOOT",
+    "level": 6,
+    "sequence": 1,
+    "explanation": "Validation safeguards data integrity. Spring Boot uses Jakarta Validation. Constraints are declared on properties using annotations: @NotNull, @NotBlank, @Size, @Email, @Min. Requests are checked in controllers using the @Valid or @Validated annotation. Failing validation throws MethodArgumentNotValidException.",
+    "realWorldExample": "Validation is like an airport gate check. If your passport (JSON fields) lacks a visa or is expired (validation annotations), you are rejected right at the gate (400 Bad Request) before boarding (reaching the service layer).",
+    "flowDiagram": "graph LR\n    A[Client Request JSON] -->|Controller @Valid| B[Validation Interceptor]\n    B -->|Errors found| C[Return 400 Bad Request]\n    B -->|Data valid| D[Process Service Code]",
+    "codeExample": "public class UserDto {\n    @NotBlank(message = \"Username must not be empty\")\n    @Size(min = 3, message = \"Username must be at least 3 characters\")\n    private String username;\n\n    @Email(message = \"Must be a valid email\")\n    private String email;\n}",
+    "interviewQuestions": "[\n  {\"question\": \"How do you handle validation exceptions globally in Spring Boot?\", \"answer\": \"By defining a @RestControllerAdvice class and overriding handleMethodArgumentNotValid to capture and format errors for validation failures.\"}\n]",
+    "practiceExercises": "[\"Create a custom validator annotation @PasswordStrength checking for minimum digits, uppercase, and special characters.\"]",
+    "assignments": "[\"Implement registration REST requests checking fields with Jakarta annotations, returning specific validation message bodies on failure.\"]",
+    "miniProject": "{\"title\": \"Validated Enrollment Portal\", \"description\": \"Build a student enrolment portal verifying ages, email domains, phone formats, and GPA constraints, using custom validators for domain validation checks.\"}",
+    "quizzes": [
+      {
+        "questionText": "Which annotation is used to trigger validation of a request payload in a controller handler method?",
+        "optionA": "@Valid or @Validated",
+        "optionB": "@NotNull",
+        "optionC": "@Check",
+        "optionD": "@BindingResult",
+        "correctOption": "A",
+        "explanation": "@Valid (Jakarta) or @Validated (Spring) flags the request payload parameter for validation before executing the controller method."
+      }
+    ]
+  },
+  {
+    "title": "Global Exception Handling",
+    "syllabusType": "SPRING_BOOT",
+    "level": 7,
+    "sequence": 1,
+    "explanation": "Exception handling in REST should map exceptions to structured JSON responses with meaningful HTTP status codes. Spring uses `@RestControllerAdvice` to define global interceptors. Inside it, `@ExceptionHandler` methods map specific exceptions to custom JSON bodies.",
+    "realWorldExample": "Instead of letting a server error crash a user's browser or display a generic, scary error page (raw stack trace), a receptionist (Global Exception Handler) captures the error, translates it to a clean message, and politely explains the issue.",
+    "flowDiagram": "graph TD\n    A[Controller throws Exception] --> B[RestControllerAdvice Interceptor]\n    B -->|Match ExceptionType| C[Map to Status & JSON Entity]\n    C --> D[Client receives clean JSON]",
+    "codeExample": "@RestControllerAdvice\npublic class AppExceptionHandler {\n    @ExceptionHandler(UserNotFoundException.class)\n    public ResponseEntity<String> handleUserNotFound(UserNotFoundException ex) {\n        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"What is the benefit of @RestControllerAdvice?\", \"answer\": \"It centralizes error handling, preventing repetitive try-catch blocks in controllers and ensuring standard, clean error formats across the REST API.\"}\n]",
+    "practiceExercises": "[\"Create custom ResourceNotFoundException and map it to return a 404 status using @ResponseStatus.\"]",
+    "assignments": "[\"Build a REST system containing division APIs. Handle divide-by-zero errors globally, returning custom JSON fields containing error timestamps and stack messages.\"]",
+    "miniProject": "{\"title\": \"Robust Bank API Error Framework\", \"description\": \"Design an API for transaction operations. Handle insufficient funds, invalid account codes, and currency mismatch errors using detailed exception hierarchies and advice mappings.\"}",
+    "quizzes": [
+      {
+        "questionText": "Which annotation is used on a class to handle exceptions globally across all controllers?",
+        "optionA": "@RestControllerAdvice",
+        "optionB": "@ExceptionHandler",
+        "optionC": "@ResponseStatus",
+        "optionD": "@ErrorController",
+        "correctOption": "A",
+        "explanation": "@RestControllerAdvice defines a global interceptor class where exception handlers are mapped to standard endpoints."
+      }
+    ]
+  },
+  {
+    "title": "Spring Security & Filter Chain",
+    "syllabusType": "SPRING_BOOT",
+    "level": 8,
+    "sequence": 1,
+    "explanation": "Spring Security secures endpoints. It operates using a chain of servlet Filters (SecurityFilterChain) which intercept requests before they reach the controller. The filters authenticate users (UsernamePasswordAuthenticationFilter) and authorize requests based on configured rules.",
+    "realWorldExample": "Spring Security is like building entry controls. Filters are checkpoints: ticket verification (authentication), ID scanning, and vip clearance check (authorization) before you enter the main building.",
+    "flowDiagram": "graph TD\n    A[Request URL] --> B[Filter 1: Security Headers]\n    B --> C[Filter 2: Authentication Check]\n    C --> D[Filter 3: Authorization Check]\n    D --> E[Dispatcher Servlet & Controller]",
+    "codeExample": "@Configuration\npublic class SecurityConfig {\n    @Bean\n    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {\n        http\n            .csrf(csrf -> csrf.disable())\n            .authorizeHttpRequests(auth -> auth\n                .requestMatchers(\"/api/public/**\").permitAll()\n                .anyRequest().authenticated()\n            );\n        return http.build();\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"What is the SecurityFilterChain in Spring Security?\", \"answer\": \"It is a list of Filter beans loaded by Spring to intercept incoming requests, enforcing authentications, CSRF validations, CORS rules, and resource access limits.\"}\n]",
+    "practiceExercises": "[\"Add a custom logging servlet filter before the UsernamePasswordAuthenticationFilter and verify request logs in system streams.\"]",
+    "assignments": "[\"Configure a Spring Security setup allowing public access to /api/home and restricting access to /api/dashboard to logged-in users only.\"]",
+    "miniProject": "{\"title\": \"Multi-Tier Access Security Configuration\", \"description\": \"Configure a security module protecting APIs by role (Admin vs User), enabling basic authentication with custom authentication entry point configurations.\"}",
+    "quizzes": [
+      {
+        "questionText": "Where are security filters configured and executed relative to the servlet dispatcher?",
+        "optionA": "After the controller returns the response",
+        "optionB": "Inside the database query transactions",
+        "optionC": "Before the servlet dispatcher receives the request",
+        "optionD": "Within the controller constructor execution",
+        "correctOption": "C",
+        "explanation": "Security filters run in the servlet container filter chain, processing requests before they are routed to Spring's DispatcherServlet."
+      }
+    ]
+  },
+  {
+    "title": "JWT Authentication & Filters",
+    "syllabusType": "SPRING_BOOT",
+    "level": 9,
+    "sequence": 1,
+    "explanation": "JWT (JSON Web Token) supports stateless authentication. On successful login, the server issues a signed JWT containing user claims. The client stores it (e.g. in localStorage). Subsequent requests include this token in the 'Authorization: Bearer <token>' header. The server validates the signature and authorizes the user without querying database credentials.",
+    "realWorldExample": "JWT is like an festival wristband. Once you authenticate at the entry counter (Login), you get a signed wristband (JWT). For other stalls (APIs), you simply show your wristband (Authorization header) to get access without showing your ID card again.",
+    "flowDiagram": "graph TD\n    A[Login Request] -->|Validate credentials| B[Generate signed JWT]\n    B -->|Return Token| C[Client stores token]\n    C -->|Request with Bearer Token| D[Server JwtFilter validates signature]\n    D -->|Valid| E[Load SecurityContext & Run Controller]",
+    "codeExample": "// JJWT token provider snippet\n// Jwts.builder().subject(username).expiration(expiry).signWith(key).compact();",
+    "interviewQuestions": "[\n  {\"question\": \"What are the components of a JWT?\", \"answer\": \"A JWT consists of three parts separated by dots: Header (algorithm & token type), Payload (user claims and expiration), and Signature (secret signature verification).\"}\n]",
+    "practiceExercises": "[\"Write a parser method using JJWT to extract token expiration dates and verify token validity configurations.\"]",
+    "assignments": "[\"Build a JwtAuthenticationFilter that intercepts requests, extracts the JWT header, parses user details, and populates Spring's SecurityContextHolder.\"]",
+    "miniProject": "{\"title\": \"Stateless JWT Identity Server\", \"description\": \"Implement registration, token generation, and secure resources access endpoints using custom JWT filters and secret key signing configurations.\"}",
+    "quizzes": [
+      {
+        "questionText": "Which HTTP header is standard for transmitting JWT Bearer tokens?",
+        "optionA": "Content-Type",
+        "optionB": "Authorization",
+        "optionC": "Accept-Encoding",
+        "optionD": "User-Agent",
+        "correctOption": "B",
+        "explanation": "JWT tokens are conventionally transmitted inside the 'Authorization' header using the 'Bearer <token>' schema."
+      }
+    ]
+  },
+  {
+    "title": "Role-Based Access Control (RBAC)",
+    "syllabusType": "SPRING_BOOT",
+    "level": 10,
+    "sequence": 1,
+    "explanation": "Role-Based Access Control limits API access based on user roles (e.g. Admin, Manager, User). Spring Security supports this using `.hasRole()` or `@PreAuthorize(\"hasRole('ADMIN')\")` method security annotations. Roles are typically stored with a 'ROLE_' prefix.",
+    "realWorldExample": "RBAC is like accessing security levels in an office building. Regular staff (ROLE_USER) can enter working desks, while only the security team (ROLE_ADMIN) can access the server room.",
+    "flowDiagram": "graph LR\n    A[User requests /api/admin] -->|Has ROLE_ADMIN?| B[Access Granted]\n    A -->|Has ROLE_USER?| C[Access Denied: 403 Forbidden]",
+    "codeExample": "@RestController\n@RequestMapping(\"/api/admin\")\n@PreAuthorize(\"hasRole('ADMIN')\")\npublic class AdminController {\n    @GetMapping\n    public String getSecrets() { return \"Admin secret logs\"; }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"What is the difference between hasRole and hasAuthority?\", \"answer\": \"hasRole expects a prefix 'ROLE_' automatically (e.g. hasRole('ADMIN') checks for authority 'ROLE_ADMIN'). hasAuthority checks for exact string matches without prepending prefixes.\"}\n]",
+    "practiceExercises": "[\"Enable Method Security using @EnableMethodSecurity in SecurityConfig and configure access limits for two distinct API services.\"]",
+    "assignments": "[\"Create User profiles with varying roles in database seeds. Verify method execution returns 403 Forbidden when requested by unauthorized user sessions.\"]",
+    "miniProject": "{\"title\": \"RBAC Course Management System\", \"description\": \"Build a course management system where students can view contents, teachers can add courses, and admins can edit user permissions, utilizing PreAuthorize configurations.\"}",
+    "quizzes": [
+      {
+        "questionText": "What is the default prefix that hasRole('ADMIN') checks for in Spring Security?",
+        "optionA": "ROLE_",
+        "optionB": "AUTH_",
+        "optionC": "USER_",
+        "optionD": "SCOPE_",
+        "correctOption": "A",
+        "explanation": "The hasRole() method assumes and prepends the prefix 'ROLE_' automatically to verify the user's list of granted authorities."
+      }
+    ]
+  },
+  {
+    "title": "File Upload & Multipart requests",
+    "syllabusType": "SPRING_BOOT",
+    "level": 11,
+    "sequence": 1,
+    "explanation": "Spring handles file uploads using `MultipartFile` parameter fields in controller methods. Files can be stored on the local filesystem, database, or external object storage like AWS S3. Standard settings limit file sizes to prevent server disk overflow.",
+    "realWorldExample": "File upload is like sending a package via mail. The multipart request is the postal package containing both the letter (JSON description) and the actual item (binary file).",
+    "flowDiagram": "graph LR\n    A[Client Request: Multipart] -->|MultipartFile param| B[Controller]\n    B -->|Write Bytes| C[File System Storage]\n    C -->|Returns URL| D[Client Response]",
+    "codeExample": "@PostMapping(\"/upload\")\npublic String uploadFile(@RequestParam(\"file\") MultipartFile file) throws IOException {\n    Path path = Paths.get(\"uploads/\" + file.getOriginalFilename());\n    Files.write(path, file.getBytes());\n    return \"File uploaded successfully: \" + file.getOriginalFilename();\n}",
+    "interviewQuestions": "[\n  {\"question\": \"How do you restrict file upload size constraints in Spring Boot?\", \"answer\": \"By setting properties in application.properties: spring.servlet.multipart.max-file-size and spring.servlet.multipart.max-request-size to desired limits (e.g. 5MB).\"}\n]",
+    "practiceExercises": "[\"Write a controller that validates file types, rejecting uploads that do not match image extensions (JPEG/PNG).\"]",
+    "assignments": "[\"Build a file storage service that saves files, generates unique UUID filenames to prevent file collisions, and exposes download links.\"]",
+    "miniProject": "{\"title\": \"User Avatar Manager\", \"description\": \"Build a profile picture manager where users upload image avatars. Automatically resize images, store files in a designated local directory, and save file metadata to the database.\"}",
+    "quizzes": [
+      {
+        "questionText": "Which interface in Spring is used to receive uploaded files in controller endpoints?",
+        "optionA": "File",
+        "optionB": "InputStream",
+        "optionC": "MultipartFile",
+        "optionD": "Resource",
+        "correctOption": "C",
+        "explanation": "MultipartFile is the Spring-specific interface representing uploaded file data within multipart HTTP requests."
+      }
+    ]
+  },
+  {
+    "title": "Email Integration & SMTP Setup",
+    "syllabusType": "SPRING_BOOT",
+    "level": 12,
+    "sequence": 1,
+    "explanation": "Spring Boot supports email services via `spring-boot-starter-mail`. By autowiring `JavaMailSender`, you can send plain text messages using `SimpleMailMessage` or rich HTML emails with attachments using `MimeMessageHelper` classes.",
+    "realWorldExample": "Email service is like a digital post office. JavaMailSender is the postman, and SimpleMailMessage is the envelope containing details like 'From', 'To', and 'Body'.",
+    "flowDiagram": "graph LR\n    A[JavaMailSender] -->|Creates message| B[SimpleMailMessage]\n    B -->|Sends via SMTP| C[Email Service Gateway]\n    C --> D[Recipient Inbox]",
+    "codeExample": "@Service\npublic class EmailService {\n    @Autowired\n    private JavaMailSender mailSender;\n\n    public void sendMail(String to, String subject, String body) {\n        SimpleMailMessage message = new SimpleMailMessage();\n        message.setTo(to);\n        message.setSubject(subject);\n        message.setText(body);\n        mailSender.send(message);\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"What is the difference between SimpleMailMessage and MimeMessage?\", \"answer\": \"SimpleMailMessage is used for sending plain-text emails. MimeMessage is used for sending complex emails containing HTML structures, inline templates, or files attachments.\"}\n]",
+    "practiceExercises": "[\"Configure mail properties for Gmail SMTP and test sending emails using a mock local GreenMail server config.\"]",
+    "assignments": "[\"Build an enrollment confirmation email notifier that formats registration details in HTML templates and sends them to students.\"]",
+    "miniProject": "{\"title\": \"Password Reset Mailer\", \"description\": \"Implement a forgot-password API. Generate temporary tokens, build reset URL links, and send HTML email notifications with recovery details.\"}",
+    "quizzes": [
+      {
+        "questionText": "Which helper class simplifies setting up complex HTML emails with attachments in Spring Mail?",
+        "optionA": "SimpleMailMessage",
+        "optionB": "MimeMessageHelper",
+        "optionC": "JavaMailSender",
+        "optionD": "SMTPTransport",
+        "correctOption": "B",
+        "explanation": "MimeMessageHelper wraps a standard MimeMessage, providing simple APIs for attachments, content-type mapping, and HTML formatting."
+      }
+    ]
+  },
+  {
+    "title": "Caching (Spring Cache & Redis)",
+    "syllabusType": "SPRING_BOOT",
+    "level": 13,
+    "sequence": 1,
+    "explanation": "Caching improves response times by storing database query results in faster in-memory storage. Spring Cache abstraction uses annotations like `@Cacheable` (cache results of queries), `@CacheEvict` (remove cached records when updates occur), and `@CachePut` (update cached values).",
+    "realWorldExample": "Caching is like writing down a frequently-called number on a desk sticky note. Instead of opening the heavy drawer (database) to look up the number every time, you read it instantly from the sticky note (cache).",
+    "flowDiagram": "graph TD\n    A[Client Query Request] -->|Check Cache| B{Is in Cache?}\n    B -->|Yes: Cache Hit| C[Return Cached Data]\n    B -->|No: Cache Miss| D[Query Database]\n    D --> E[Write to Cache]\n    E --> F[Return Data]",
+    "codeExample": "@Service\n@CacheConfig(cacheNames = \"products\")\npublic class ProductService {\n    @Cacheable(key = \"#id\")\n    public Product getById(Long id) {\n        // Heavy database call simulation\n        return productRepository.findById(id).orElse(null);\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"How does @CacheEvict work and when should you use it?\", \"answer\": \"@CacheEvict clears entries from the cache when data is deleted or updated, preventing users from reading stale cached data.\"}\n]",
+    "practiceExercises": "[\"Enable Spring Caching in a main class and verify execution skip logs for methods invoked repeatedly with matching parameter inputs.\"]",
+    "assignments": "[\"Build a product price catalog cache that evicts cached prices whenever a product price is updated via REST APIs.\"]",
+    "miniProject": "{\"title\": \"Redis-Backed High-Performance API\", \"description\": \"Configure Redis cache connection profiles. Implement caching on heavy aggregation query methods, testing cache hit and eviction latency metrics.\"}",
+    "quizzes": [
+      {
+        "questionText": "Which annotation is used to clear cached data when a database update or delete operation occurs?",
+        "optionA": "@Cacheable",
+        "optionB": "@CachePut",
+        "optionC": "@CacheEvict",
+        "optionD": "@EnableCaching",
+        "correctOption": "C",
+        "explanation": "@CacheEvict removes values from the cache, preventing the application from returning stale data."
+      }
+    ]
+  },
+  {
+    "title": "Logging (SLF4J, Logback & Levels)",
+    "syllabusType": "SPRING_BOOT",
+    "level": 14,
+    "sequence": 1,
+    "explanation": "Logging records application execution steps. Spring Boot uses SLF4J as the logging facade and Logback as the default implementation framework. Log levels define logs categorization: TRACE, DEBUG, INFO, WARN, ERROR. Production settings typically suppress low levels (like DEBUG) to save disk memory.",
+    "realWorldExample": "Logging is like a flight data recorder (black box). During normal flight, it records routing (INFO). If a engine fluctuates, it records warnings (WARN). If a crash occurs, it saves detailed failure exceptions (ERROR).",
+    "flowDiagram": "graph LR\n    A[Logger log] -->|Check configuration level| B{Level enabled?}\n    B -->|Yes| C[Write to File / Console]\n    B -->|No| D[Ignore log statement]",
+    "codeExample": "@RestController\npublic class LogsController {\n    private static final Logger logger = LoggerFactory.getLogger(LogsController.class);\n\n    @GetMapping(\"/log\")\n    public String runLogs() {\n        logger.info(\"Info level log activated\");\n        logger.warn(\"Warning level log activated\");\n        logger.error(\"Error level log activated\");\n        return \"Logged!\";\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"Why should we use placeholders in log statements instead of string concatenation?\", \"answer\": \"Using placeholders (e.g. logger.info('User id: {}', id)) avoids string construction overhead when the log level is disabled, boosting performance.\"}\n]",
+    "practiceExercises": "[\"Configure logback-spring.xml to archive log files daily and compress them as zip packages once file sizes exceed 10MB.\"]",
+    "assignments": "[\"Implement debug logs for user registration and transaction flows, configuring profiles to print trace logs to console in 'dev' profile and warning logs to file in 'prod'.\"]",
+    "miniProject": "{\"title\": \"Centralized Transaction Audit Logger\", \"description\": \"Implement transactional execution monitors logging user actions, client IP details, and query status variables using SLF4J MDC parameter properties.\"}",
+    "quizzes": [
+      {
+        "questionText": "Which of the following lists logging levels in correct order from lowest to highest severity?",
+        "optionA": "INFO, WARN, DEBUG, ERROR",
+        "optionB": "DEBUG, INFO, WARN, ERROR",
+        "optionC": "ERROR, WARN, INFO, DEBUG",
+        "optionD": "WARN, INFO, DEBUG, ERROR",
+        "correctOption": "B",
+        "explanation": "Standard SLF4J logging levels order is: TRACE < DEBUG < INFO < WARN < ERROR."
+      }
+    ]
+  },
+  {
+    "title": "Testing (JUnit 5, Mockito & MockMvc)",
+    "syllabusType": "SPRING_BOOT",
+    "level": 15,
+    "sequence": 1,
+    "explanation": "Testing validates code correctness. Spring Boot supports JUnit 5 and Mockito. Unit tests verify isolated class logic (mocking dependencies with @Mock). Integration tests check the full context (@SpringBootTest). MockMvc simulates HTTP REST requests, testing web layers without running a real web server.",
+    "realWorldExample": "Unit testing is like testing an lightbulb in a laboratory (isolated environment) with mock electricity sources. Integration testing is screwing the bulb into the socket, switching it on, and verifying that the entire house wiring works.",
+    "flowDiagram": "graph LR\n    A[MockMvc Request] -->|Simulates GET /api/users| B[MockMvc Dispatcher]\n    B -->|Verifies Status & JSON| C[Assert Output Expected]\n    D[Mockito mock] -->|Stubs service dependencies| E[Verifies unit execution]",
+    "codeExample": "@WebMvcTest(TodoController.class)\npublic class TodoControllerTest {\n    @Autowired\n    private MockMvc mockMvc;\n\n    @Test\n    public void testGetAll() throws Exception {\n        mockMvc.perform(get(\"/api/todos\"))\n               .andExpect(status().isOk())\n               .andExpect(jsonPath(\"$.length()\").exists());\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"Explain the difference between @Mock, @MockBean, and @Spy.\", \"answer\": \"@Mock creates a mock object using Mockito. @MockBean creates a mock object and adds it to the Spring Context (replacing any existing bean). @Spy wraps a real class, allowing stubbing of specific methods while keeping normal behavior for the rest.\"}\n]",
+    "practiceExercises": "[\"Write a Mockito unit test checking that a Service method handles user validation failures correctly without querying database repositories.\"]",
+    "assignments": "[\"Build integration tests for user login APIs, verifying authentication outcomes, token returns, and invalid password failures.\"]",
+    "miniProject": "{\"title\": \"CRUD Endpoint Test Suite\", \"description\": \"Build a complete test suite for student database APIs, validating GET pagination, POST validation assertions, and DELETE 404 handler responses.\"}",
+    "quizzes": [
+      {
+        "questionText": "Which annotation loads the complete ApplicationContext to run integration tests?",
+        "optionA": "@WebMvcTest",
+        "optionB": "@ExtendWith",
+        "optionC": "@SpringBootTest",
+        "optionD": "@MockBean",
+        "correctOption": "C",
+        "explanation": "@SpringBootTest bootstraps the entire Spring container, loading repositories, services, and configuration blocks for complete tests."
+      }
+    ]
+  },
+  {
+    "title": "Dockerizing Spring Boot Applications",
+    "syllabusType": "SPRING_BOOT",
+    "level": 16,
+    "sequence": 1,
+    "explanation": "Docker packages applications and their dependencies into standard runtime containers. A Dockerfile sets up JDK, copies the compiled jar, and runs the jar in an isolated sandbox. Docker Compose coordinates multi-container stacks (e.g. running Spring Boot alongside MySQL).",
+    "realWorldExample": "Docker is like a cargo container. Instead of shipping cars (code), engines, and manuals loosely, you place them into a sealed container (Docker image) that fits onto any cargo ship (operating system) globally without adjustments.",
+    "flowDiagram": "graph LR\n    A[Maven Clean Package] -->|Builds JAR| B[Dockerfile build]\n    B -->|Creates Image| C[Docker Run Container]\n    D[Docker Compose] -->|Orchestrates| E[Boot App + MySQL DB]",
+    "codeExample": "# Multi-stage build Dockerfile\nFROM maven:3.9-eclipse-temurin-21 AS build\nCOPY . .\nRUN mvn clean package -DskipTests\n\nFROM eclipse-temurin:21-jre\nCOPY --from=build /target/*.jar app.jar\nEXPOSE 8080\nENTRYPOINT [\"java\", \"-jar\", \"/app.jar\"]",
+    "interviewQuestions": "[\n  {\"question\": \"What is a Docker multi-stage build?\", \"answer\": \"A multi-stage build uses one stage to compile the code (using a JDK/Maven image) and another stage to run it (using a smaller JRE runtime image), keeping the final production image size small.\"}\n]",
+    "practiceExercises": "[\"Write a Dockerfile for a Spring Boot jar, build the image, and verify execution logs using 'docker run'.\"]",
+    "assignments": "[\"Build a docker-compose.yml file linking a Spring Boot backend image to a MySQL container database, configuring startup dependencies (depends_on).\"]",
+    "miniProject": "{\"title\": \"Containerized Micro-Database Stack\", \"description\": \"Design a self-contained local deployment stack containing the springmentor web backend, a MySQL database service, and a Redis caching cluster container.\"}",
+    "quizzes": [
+      {
+        "questionText": "What is the primary benefit of using a multi-stage Docker build for Spring Boot?",
+        "optionA": "Compiling the code faster",
+        "optionB": "Keeping the final container image small by separating compile tools from execution runtime",
+        "optionC": "Ensuring automatic connection to databases",
+        "optionD": "Eliminating the need to write Dockerfiles",
+        "correctOption": "B",
+        "explanation": "Multi-stage builds allow compiling in one stage and copying only the generated jar into a smaller runtime JRE stage, minimizing disk footprint."
+      }
+    ]
+  },
+  {
+    "title": "Microservices Architecture & Communication",
+    "syllabusType": "SPRING_BOOT",
+    "level": 17,
+    "sequence": 1,
+    "explanation": "Microservices split monolithic applications into small, independent services. Each service represents a distinct business capability. Services communicate over the network using REST APIs (via WebClient/RestTemplate) or declarations like OpenFeign clients.",
+    "realWorldExample": "A monolith is like a Swiss Army knife: if one blade breaks, the entire knife must be replaced. Microservices are like separate tools (a hammer, a saw, a drill): you can upgrade or replace the drill without affecting the hammer.",
+    "flowDiagram": "graph LR\n    A[Order Service] -->|REST Request via OpenFeign| B[Inventory Service]\n    B -->|Check stock availability| C[Stock OK]\n    C -->|Return JSON| A",
+    "codeExample": "@FeignClient(name = \"inventory-service\", url = \"http://localhost:8081\")\npublic interface InventoryClient {\n    @GetMapping(\"/api/inventory/{sku}\")\n    Boolean isAvailable(@PathVariable(\"sku\") String sku);\n}",
+    "interviewQuestions": "[\n  {\"question\": \"What is the benefit of OpenFeign over RestTemplate?\", \"answer\": \"OpenFeign provides a declarative web service client: you write an interface, add Spring Web annotations, and Spring generates the actual REST request implementation dynamically.\"}\n]",
+    "practiceExercises": "[\"Create a Feign client interface to query a public REST weather API and map results to weather DTOs.\"]",
+    "assignments": "[\"Implement synchronous communication between two mock Spring Boot services: Order Service and Inventory Service, using WebClient.\" ]",
+    "miniProject": "{\"title\": \"Split Ordering Microservices\", \"description\": \"Design two decoupled Spring Boot modules: Order service and Customer service. Implement rest requests communicating profiles and validation queries across both services.\"}",
+    "quizzes": [
+      {
+        "questionText": "Which library provides a declarative REST client in Spring Cloud, converting interfaces to HTTP callers?",
+        "optionA": "RestTemplate",
+        "optionB": "OpenFeign",
+        "optionC": "WebClient",
+        "optionD": "HttpClient",
+        "correctOption": "B",
+        "explanation": "OpenFeign dynamically implements web service clients based on simple interfaces decorated with Spring MVC annotations."
+      }
+    ]
+  },
+  {
+    "title": "API Gateway (Spring Cloud Gateway)",
+    "syllabusType": "SPRING_BOOT",
+    "level": 18,
+    "sequence": 1,
+    "explanation": "An API Gateway is the single entry point for client requests in a microservices architecture. Spring Cloud Gateway routes incoming requests to downstream services based on predicates, and applies cross-cutting filters like rate-limiting and authorization checks.",
+    "realWorldExample": "An API Gateway is like a building receptionist. Guests (clients) don't search room-by-room for staff. They talk to the receptionist (Gateway), who checks their clearance (Filter) and directs them to the correct office room (Route).",
+    "flowDiagram": "graph LR\n    A[Client Request /api/orders] --> B[API Gateway]\n    B -->|Route Predicate| C[Order Service /api/orders]\n    A[Client Request /api/users] --> B\n    B -->|Route Predicate| D[User Service /api/users]",
+    "codeExample": "# Gateway application.yml config snippet\n# spring:\n#   cloud:\n#     gateway:\n#       routes:\n#         - id: order-service\n#           uri: lb://order-service\n#           predicates:\n#             - Path=/api/orders/**",
+    "interviewQuestions": "[\n  {\"question\": \"What is the role of an API Gateway in microservices?\", \"answer\": \"It handles request routing, load balancing, SSL termination, authentication filtering, and rate limiting in a centralized location.\"}\n]",
+    "practiceExercises": "[\"Configure application routing rules redirecting calls on port 8080 to an external mock rest site based on path headers.\"]",
+    "assignments": "[\"Build a Gateway filtering system checking for authorization headers, rejecting requests with a 401 Unauthorized if missing.\"]",
+    "miniProject": "{\"title\": \"Secure Routing API Gateway\", \"description\": \"Build a Spring Cloud Gateway service. Route traffic dynamically between Order and Customer microservices, adding custom headers to downstream service calls.\"}",
+    "quizzes": [
+      {
+        "questionText": "Which component in Spring Cloud Gateway evaluates request parameters or paths to determine routing?",
+        "optionA": "Filter",
+        "optionB": "Predicate",
+        "optionC": "Registry",
+        "optionD": "LoadBalancer",
+        "correctOption": "B",
+        "explanation": "Predicates check if the request matches configuration rules (like paths, methods, or headers) to determine where to forward it."
+      }
+    ]
+  },
+  {
+    "title": "Service Discovery (Eureka Server & Eureka Client)",
+    "syllabusType": "SPRING_BOOT",
+    "level": 19,
+    "sequence": 1,
+    "explanation": "Service Discovery dynamically maps microservices network locations (IP, port). Eureka Server acts as a lookup registry. Downstream microservices (Eureka Clients) register their network details during startup, allowing services to discover each other dynamically without hardcoded URLs.",
+    "realWorldExample": "Eureka Server is like a yellow pages directory. When a restaurant (Service) opens, it registers its address in the directory. When customers (other services) want to call, they search the directory to find the current active address.",
+    "flowDiagram": "graph TD\n    A[Eureka Registry Server] <-->|Register / Heartbeat| B[Order Service Client]\n    A <-->|Register / Heartbeat| C[Payment Service Client]\n    B -->|Lookup Payment Service| A\n    B -->|Fetch URL & Call| C",
+    "codeExample": "@EnableEurekaServer\n@SpringBootApplication\npublic class EurekaServerApplication {\n    public static void main(String[] args) {\n        SpringApplication.run(EurekaServerApplication.class, args);\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"How does Eureka monitor client service health?\", \"answer\": \"Eureka clients send periodic 'heartbeats' (usually every 30 seconds). If Eureka server misses heartbeats over a lease expiration period, it removes the service instance from its registry.\"}\n]",
+    "practiceExercises": "[\"Enable @EnableDiscoveryClient in a Spring Boot application and monitor registration logs in Eureka dashboards.\"]",
+    "assignments": "[\"Set up Eureka discovery, start two instances of a service on random ports (server.port=0), and verify load-balanced routing using Feign.\"]",
+    "miniProject": "{\"title\": \"Load-Balanced Micro-Architecture\", \"description\": \"Assemble Eureka Registry, API Gateway, and two microservices. Verify dynamic routing and load balancing of requests across scaled instances.\"}",
+    "quizzes": [
+      {
+        "questionText": "How do client microservices discover other services dynamically in Eureka?",
+        "optionA": "By referencing a static hosts config file",
+        "optionB": "By fetching the registry details from Eureka Server",
+        "optionC": "By network packet broadcasting",
+        "optionD": "By hardcoding the service port addresses",
+        "correctOption": "B",
+        "explanation": "Services request and cache active registry tables from Eureka Server to route requests directly to downstream URLs."
+      }
+    ]
+  },
+  {
+    "title": "Distributed Systems, Config Server & Circuit Breakers",
+    "syllabusType": "SPRING_BOOT",
+    "level": 20,
+    "sequence": 1,
+    "explanation": "Distributed systems require resilience. Spring Cloud Config Server manages centralized configurations across environments. Resiliency mechanisms like Circuit Breakers (Resilience4j) prevent cascading failures: if a downstream service fails, the circuit opens, returning fallback responses instead of stalling resources.",
+    "realWorldExample": "A circuit breaker is like the electrical fuse in your house. If a microwave (Downstream Service) draws too much current (fails repeatedly), the fuse trips (opens circuit). This cuts electricity to the microwave but prevents your house wiring from catching fire (cascading failures).",
+    "flowDiagram": "graph TD\n    A[Closed State: Normal] -->|Failures exceed threshold| B[Open State: Return Fallback immediately]\n    B -->|Cooldown time| C[Half-Open State: Test requests]\n    C -->|Success| A\n    C -->|Failure| B",
+    "codeExample": "@Service\npublic class OrderService {\n    @Autowired private PaymentClient paymentClient;\n\n    @CircuitBreaker(name = \"paymentCB\", fallbackMethod = \"paymentFallback\")\n    public String processPayment() {\n        return paymentClient.executePayment();\n    }\n\n    public String paymentFallback(Throwable t) {\n        return \"Payment system offline. Please try again later.\";\n    }\n}",
+    "interviewQuestions": "[\n  {\"question\": \"What is a Circuit Breaker and its three states?\", \"answer\": \"A Circuit Breaker monitors downstream calls. Its states are: Closed (normal execution), Open (downstream service is failing; calls are blocked and redirected to fallback), and Half-Open (sends a few test requests to verify service recovery).\"}\n]",
+    "practiceExercises": "[\"Configure a Resilience4j circuit breaker threshold that triggers fallback when downstream requests fail 50% of the time.\"]",
+    "assignments": "[\"Build a Config Server reading configurations from a git/file repository, updating client service variables dynamically using @RefreshScope.\"]",
+    "miniProject": "{\"title\": \"Fault-Tolerant Checkout Pipeline\", \"description\": \"Implement a checkout ordering pipeline containing Circuit Breakers, Retry parameters, and Rate Limiters protecting systems from API downstream outages.\"}",
+    "quizzes": [
+      {
+        "questionText": "What are the three core states of a Resilience4j Circuit Breaker?",
+        "optionA": "Start, Run, Stop",
+        "optionB": "Enabled, Disabled, Standby",
+        "optionC": "Closed, Open, Half-Open",
+        "optionD": "Active, Inactive, Recovery",
+        "correctOption": "C",
+        "explanation": "Resilience4j circuit breakers operate in: Closed (normal), Open (failing; blocked calls), and Half-Open (trial routing)."
+      }
+    ]
+  },
+  {
+    "title": "Spring Boot Actuator, Health Checks & Metrics",
+    "syllabusType": "SPRING_BOOT",
+    "level": 21,
+    "sequence": 1,
+    "explanation": "Spring Boot Actuator brings production-ready features to our application. It provides built-in endpoints (like /actuator/health, /actuator/info, /actuator/metrics, /actuator/env) that allow us to monitor and interact with our application. Health checks can expose service health, database status, and disk space. Metrics help integrate with monitoring tools like Prometheus and Grafana for dashboard visualizations. Out of safety concerns, sensitive actuator endpoints are secured by default and must be explicitly exposed in application configurations.",
+    "realWorldExample": "Spring Boot Actuator is like the dashboard on your car. It displays real-time telemetry: engine temperature (health check), current speed (metrics), and current settings (environment variables) without requiring you to open the hood (inspect the running process directly).",
+    "flowDiagram": "graph TD\n    A[Client request /actuator/health] --> B[Actuator Endpoint]\n    B -->|Query HealthIndicators| C[Database Health Indicator]\n    B -->|Query HealthIndicators| D[Disk Space Indicator]\n    C & D --> E[Aggregate status: UP/DOWN]\n    E --> F[Return JSON Status]",
+    "codeExample": "# Add dependencies in pom.xml:\n# <dependency>\n#     <groupId>org.springframework.boot</groupId>\n#     <artifactId>spring-boot-starter-actuator</artifactId>\n# </dependency>\n\n# Configure application.properties:\nmanagement.endpoints.web.exposure.include=health,info,metrics\nmanagement.endpoint.health.show-details=always",
+    "interviewQuestions": "[\n  {\"question\": \"What is Spring Boot Actuator and why is it used?\", \"answer\": \"Spring Boot Actuator is a sub-project that provides production-ready monitoring capabilities. It exposes HTTP/JMX endpoints to monitor app health, metrics, configurations, thread dumps, and system properties.\"},\n  {\"question\": \"How do you expose all Actuator endpoints via HTTP?\", \"answer\": \"By setting management.endpoints.web.exposure.include=* in application.properties. Note that this should be avoided in production for security reasons.\"}\n]",
+    "practiceExercises": "[\"Add spring-boot-starter-actuator to a test project and check health details by calling /actuator/health in the browser.\"]",
+    "assignments": "[\"Implement a custom HealthIndicator bean that checks if a third-party mock API is reachable, returning DOWN if it fails.\"]",
+    "miniProject": "{\"title\": \"Actuator Metric Monitor\", \"description\": \"Configure a custom metric counter that increments every time a user triggers a login event. Expose this metric at /actuator/metrics and verify execution count updates.\"}",
+    "quizzes": [
+      {
+        "questionText": "Which application property exposes specific Actuator endpoints via web interfaces?",
+        "optionA": "spring.actuator.expose",
+        "optionB": "management.endpoints.web.exposure.include",
+        "optionC": "management.actuator.http.endpoints",
+        "optionD": "spring.security.actuator.allow",
+        "correctOption": "B",
+        "explanation": "management.endpoints.web.exposure.include is used to declare which actuator endpoints are visible over HTTP."
+      }
+    ]
+  },
+  {
+    "title": "Spring Boot Profiles & Externalized Configuration",
+    "syllabusType": "SPRING_BOOT",
+    "level": 22,
+    "sequence": 1,
+    "explanation": "Spring Boot Profiles allow you to segregate parts of your application configuration and make them available only in certain environments (e.g. dev, test, prod). You can define environment-specific properties files (like application-dev.properties, application-prod.properties). Profiles are activated using spring.profiles.active. Beans can be conditionally loaded using @Profile. In addition, @ConfigurationProperties provides type-safe binding of external properties into structured Java beans.",
+    "realWorldExample": "Spring Boot Profiles are like setting the climate control or driving mode in a hybrid car. Dev profile is like 'Eco Mode' (uses mock databases, low verbosity, prints log stack traces). Prod profile is like 'Sport Mode' (runs on real database servers, secure SSL configs, restricts log levels, optimizes performance).",
+    "flowDiagram": "graph LR\n    A[Start Application] -->|Read spring.profiles.active=dev| B[Load application.properties]\n    B --> C[Load application-dev.properties]\n    C -->|Override defaults| D[Activate @Profile('dev') Beans]\n    D --> E[Running in DEV mode]",
+    "codeExample": "@Configuration\n@ConfigurationProperties(prefix = \"app.payment\")\n@Getter @Setter\npublic class PaymentProperties {\n    private String apiKey;\n    private String gatewayUrl;\n}\n\n// Usage in service:\n// @Profile(\"prod\")\n// @Service\n// public class ProductionPaymentService implements PaymentService { ... }",
+    "interviewQuestions": "[\n  {\"question\": \"How do you activate a specific profile in Spring Boot?\", \"answer\": \"Profiles can be activated using the property spring.profiles.active=prod in application.properties, via command-line arguments (-Dspring.profiles.active=prod), or using environment variables.\"},\n  {\"question\": \"What is the purpose of @ConfigurationProperties?\", \"answer\": \"It is used for type-safe external configuration binding. It binds application properties hierarchically to Java beans with standard getters/setters, supporting validation via Jakarta validation annotations.\"}\n]",
+    "practiceExercises": "[\"Create application-dev.properties and application-prod.properties, activate one profile, and print active environment values in a command-line runner.\"]",
+    "assignments": "[\"Create a Service class annotated with @Profile('dev') and a dummy service with @Profile('prod'). Verify that only the active profile's bean is injected at runtime.\"]",
+    "miniProject": "{\"title\": \"Multi-Profile DB Sandbox\", \"description\": \"Implement a DB config loader that dynamically selects an in-memory H2 configuration for the 'dev' profile and a persistent MySQL configuration for the 'prod' profile using @Profile and @ConfigurationProperties.\"}",
+    "quizzes": [
+      {
+        "questionText": "Which annotation is used to restrict the loading of a Bean configuration to specific profiles?",
+        "optionA": "ConditionalOnProfile",
+        "optionB": "ProfileOnly",
+        "optionC": "@Profile",
+        "optionD": "@Environment",
+        "correctOption": "C",
+        "explanation": "@Profile annotation maps beans to environment profiles, causing Spring to initialize them only when the specified profile is active."
+      }
+    ]
+  }
+]
